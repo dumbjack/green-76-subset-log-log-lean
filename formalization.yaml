@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Green's Open Problem 76 — Subset C log log n Net for Axis-Parallel Rectangles
+  description: 'Lean 4 formalization of the Aronov-Ezra-Sharir (2010) C log log n
+    upper bound for Ben Green''s Open Problem 76 (Green76.green_76.variants.subset_log_log):
+    there exists C such that every finite set A of n >= 3 points in R^2 has a subset
+    A'' of size at most n/2 hitting every axis-parallel rectangle containing at least
+    ceil(C * log(log n)) points of A. Formalized in Lean 4 by Gemini Neon.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - cs.CG
+  msc2020:
+  - 52C10
+  - 05D99
+sources:
+- title: Small-size ε-nets for axis-parallel rectangles and boxes
+  authors:
+  - Boris Aronov
+  - Esther Ezra
+  - Micha Sharir
+  location: SIAM Journal on Computing, 39(7), 3248-3282 (2010), DOI 10.1137/090762968
+  type: paper
+  relationship: formalizes
+  note: Theorem 2.2 establishes O(log log n) hitting threshold for axis-parallel rectangles
+    in R^2 via dyadic decomposition and probabilistic sampling with repair.
+- title: 100 open problems (Problem 76)
+  authors:
+  - Ben Green
+  location: https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.76
+  type: other
+  relationship: formalizes
+  note: Problem 76 on half-size subsets hitting k-rich axis-parallel rectangles.
+- title: google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/76.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/76.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Green76.green_76.variants.subset_log_log.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/76.lean
+  relationship: adapts
+  note: Adapted Green76.green_76.variants.subset_log_log from upstream commit 017f9f77ee753c7a00de0171c9f73a19832b4e89.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Green76.green_76.variants.subset_log_log
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Green76
+  statements:
+  - name: green_76.variants.subset_log_log
+    status: exact
+    note: Exact match verified against FormalConjectures/GreensOpenProblems/76.lean
+      at commit 017f9f77ee753c7a00de0171c9f73a19832b4e89.
